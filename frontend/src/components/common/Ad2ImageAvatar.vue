@@ -1,5 +1,5 @@
 <template>
-  <v-avatar>
+  <v-avatar :size="avatarSize">
     <img
       :src="avatarUrl"
       :alt="altText"
@@ -9,12 +9,12 @@
 <script setup lang="ts">
 import { computed } from "vue";
 
-import { getAvatarHref } from "@/api/ad2imageavatar-client";
+import { getAvatarHref } from "@/apis/ad2imageavatar-client";
 
 const {
   username,
   avatarMode = "fallbackGeneric",
-  avatarSize = "64",
+  avatarSize = "48",
 } = defineProps<{
   username: string;
   avatarMode?: string;

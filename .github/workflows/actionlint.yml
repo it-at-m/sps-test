@@ -12,8 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      # needed to annotate the files in a pull request with comments
+      pull-requests: write
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-actionlint@4ed8f906bab8111fbd9a7af8e3f4129f9b721757 # v1.2.3
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-actionlint@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
 
   handlefailure:
     needs:

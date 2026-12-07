@@ -7,11 +7,15 @@
       >
         <v-app-bar-nav-icon
           class="mx-2"
+          data-test="navigation-menu"
           @click="emit('clickedNavIcon')"
         />
-        <router-link to="/">
+        <router-link
+          to="/"
+          class="text-decoration-none on-primary"
+        >
           <v-toolbar-title class="font-weight-bold">
-            <span class="text-white">{{ t("app.name.part1") }}</span>
+            <span>{{ t("app.name.part1") }}</span>
             <span class="text-secondary">{{ t("app.name.part2") }}</span>
           </v-toolbar-title>
         </router-link>
@@ -21,8 +25,8 @@
         class="d-flex align-center justify-center"
       >
         <v-text-field
-          id="searchField"
           v-model="query"
+          data-test="search-field"
           flat
           variant="solo-inverted"
           hide-details
@@ -30,6 +34,7 @@
           clearable
           :prepend-inner-icon="mdiMagnify"
           theme="dark"
+          :rules="[rules.maxLength(20)]"
           @keyup.enter="search"
         />
       </v-col>
@@ -37,34 +42,32 @@
         cols="3"
         class="d-flex align-center justify-end"
       >
+        <theme-toggle-btn class="mr-2" />
         <app-switcher
           v-if="APPSWITCHER_URL"
           :base-url="APPSWITCHER_URL"
           :tags="['global']"
-          :icon="mdiApps"
-        />
-        <v-btn
-          v-if="userInfoStore.userInfo !== null"
-          class="mx-2"
           variant="text"
-          icon
-        >
-          <ad2-image-avatar
-            :username="userInfoStore.userInfo.preferred_username"
-          />
-        </v-btn>
+          class="mr-2"
+        />
+        <ad2-image-avatar
+          v-if="userInfoStore.userInfo !== null"
+          :username="userInfoStore.userInfo.preferred_username"
+        />
       </v-col>
     </v-row>
   </v-app-bar>
 </template>
 
 <script setup lang="ts">
-import { mdiApps, mdiMagnify } from "@mdi/js";
+import { mdiMagnify } from "@mdi/js";
 import { AppSwitcher } from "@muenchen/appswitcher-vue";
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
 
 import Ad2ImageAvatar from "@/components/common/Ad2ImageAvatar.vue";
+import ThemeToggleBtn from "@/components/common/ThemeToggleBtn.vue";
 import { APPSWITCHER_URL } from "@/constants";
 import { useSnackbarStore } from "@/stores/snackbar";
 import { useUserInfoStore } from "@/stores/userinfo";
@@ -82,6 +85,8 @@ function search() {
     });
   }
 }
+
+const rules = useRules();
 
 const emit = defineEmits<{
   clickedNavIcon: [];
