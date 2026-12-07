@@ -48,7 +48,7 @@ jobs:
         with:
           app-path: ${{ inputs.app-path || env.DEFAULT_APP_PATH }}
           releaseVersion: ${{ inputs.release-version || env.DEFAULT_RELEASE_VERSION }}
-          release-method: ${{ inputs.development-version || env.DEFAULT_RELEASE_METHOD }}
+          release-method: ${{ inputs.release-method || env.DEFAULT_RELEASE_METHOD }}
           use-pr: "true"
           # the following variables are necessary to publish the packages to maven central
           # docs: https://it-at-m.github.io/lhm_actions/workflows.html#maven-central
