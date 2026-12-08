@@ -7,7 +7,7 @@ on:
       release-method:
         type: choice
         description: "Release method. Allowed values: patch, minor or major"
-        required: true
+        required: false
         options:
           - patch
           - minor
